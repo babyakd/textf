@@ -323,6 +323,27 @@ TextfOptions(
 
 Screen readers announce each link as a single link, in sentence order, with its visible text as the label: `[**Terms** of Service](…)` reads as "Terms of Service, link". See [Accessibility](#accessibility).
 
+### Untrusted text
+
+Omitting `onLinkTap` doesn't prevent link styling. To keep bold and italic
+formatting in a user comment while displaying link syntax literally, escape
+backslashes first, then opening brackets:
+
+```dart
+Textf comment(String input) {
+  final escaped = input.replaceAll(r'\', r'\\').replaceAll('[', r'\[');
+  return Textf(escaped);
+}
+```
+
+For example, `**Read** [site](https://example.org)` shows **Read** followed by
+the literal text `[site](https://example.org)`. Escaping backslashes first
+keeps a backslash in the input from cancelling the escape before `[`.
+
+For plain text that keeps the link label but drops the formatting and link
+destination, use `Text(input.stripFormatting())` instead. The same example
+then shows `Read site`.
+
 ### SelectionArea Support
 
 ```dart
